@@ -1,0 +1,53 @@
+package common
+
+import "fmt"
+
+// Point is a point
+type Point struct {
+	X int
+	Y int
+}
+
+func (p Point) String() string {
+	return fmt.Sprintf("%d,%d", p.X, p.Y)
+}
+
+// Manhattan calculates the Manhattan length for a point
+func (p Point) Manhattan() int {
+	if p.X < 0 {
+		p.X *= -1
+	}
+	if p.Y < 0 {
+		p.Y *= -1
+	}
+	return p.X + p.Y
+}
+
+// ManhattanFrom calculates the Manhattan length for a point from another point
+func (p Point) ManhattanFrom(o Point) int {
+	p.X -= o.X
+	p.Y -= o.Y
+	if p.X < 0 {
+		p.X *= -1
+	}
+	if p.Y < 0 {
+		p.Y *= -1
+	}
+	return p.X + p.Y
+}
+
+func (p Point) AreaTo(o Point, inclusive bool) int {
+	w := o.X - p.X
+	if w < 0 {
+		w *= -1
+	}
+	h := o.Y - p.Y
+	if h < 0 {
+		h *= -1
+	}
+	if inclusive {
+		w++
+		h++
+	}
+	return w * h
+}
